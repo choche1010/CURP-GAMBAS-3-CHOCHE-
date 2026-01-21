@@ -1,0 +1,120 @@
+' Gambas class file
+
+Private resultado As String
+
+' ===============================
+' GENERAR
+' ===============================
+Public Sub btnGenerar_Click()
+
+  Dim nombre As String
+  Dim apeP As String
+  Dim apeM As String
+  Dim fecha As String
+  Dim genero As String
+  Dim ano As String
+  Dim partes As String[]
+  Dim curp As String
+
+  nombre = UCase(Trim(txtNombre.Text))
+  apeP = UCase(Trim(txtApellidoP.Text))
+  apeM = UCase(Trim(txtApellidoM.Text))
+  fecha = Trim(txtFecha.Text)
+  genero = UCase(Trim(cmbGenero.Text))
+  ano = UCase(Trim(cmbAno.Text))
+
+  ' Validar
+  If nombre = "" Or apeP = "" Or apeM = "" Or fecha = "" Or genero = "" Or ano = "" Then
+    Message("Faltan datos.")
+    Return
+  End If
+
+  ' Separar fecha
+  partes = Split(fecha, "/")
+  If partes.Count <> 3 Then
+    Message("La fecha debe estar en formato dd/mm/aaaa")
+    Return
+  End If
+
+  ' CURP simplificada
+  curp = Mid(apeP, 1, 1) & Mid(apeM, 1, 1) & Mid(nombre, 1, 1) & _
+         Right(partes[2], 2) & partes[1] & partes[0] & _
+         Left(genero, 1) & ano & "XX"
+
+  ' Mostrar resultado
+  resultado = "Nombre: " & nombre & gb.NewLine
+  resultado &= "Apellido Paterno: " & apeP & gb.NewLine
+  resultado &= "Apellido Materno: " & apeM & gb.NewLine
+  resultado &= "Fecha de Nacimiento: " & fecha & gb.NewLine
+  resultado &= "Género: " & genero & gb.NewLine
+  resultado &= "Año: " & ano & gb.NewLine
+  resultado &= "CURP simplificada: " & curp
+
+  TextResultado.Text = resultado
+
+End
+
+' ===============================
+' FORM OPEN
+' ===============================
+Public Sub Form_Open()
+
+  cmbGenero.Add("MASCULINO")
+  cmbGenero.Add("FEMENINO")
+  cmbGenero.Add("OTRO")
+
+  cmbAno.Add("2000")
+  cmbAno.Add("2001")
+  cmbAno.Add("2002")
+  cmbAno.Add("2003")
+  cmbAno.Add("2004")
+
+End
+
+' ===============================
+' SOLO BLOQUEA NÚMEROS (0–9)
+' ===============================
+Public Sub txtNombre_KeyPress()
+
+  If Key.Text = "" Then Return
+  If Key.Text = " " Then Return
+
+  If Key.Text >= "0" And Key.Text <= "9" Then
+    Message("No se aceptan números")
+    Key.Text = ""
+    Return
+  End If
+
+  txtNombre.Text = Upper(txtNombre.Text)
+
+End
+
+Public Sub txtApellidoP_KeyPress()
+
+  If Key.Text = "" Then Return
+  If Key.Text = " " Then Return
+
+  If Key.Text >= "0" And Key.Text <= "9" Then
+    Message("No se aceptan números")
+    Key.Text = ""
+    Return
+  End If
+
+  txtApellidoP.Text = Upper(txtApellidoP.Text)
+
+End
+
+Public Sub txtApellidoM_KeyPress()
+
+  If Key.Text = "" Then Return
+  If Key.Text = " " Then Return
+
+  If Key.Text >= "0" And Key.Text <= "9" Then
+    Message("No se aceptan números")
+    Key.Text = ""
+    Return
+  End If
+
+  txtApellidoM.Text = Upper(txtApellidoM.Text)
+
+End
